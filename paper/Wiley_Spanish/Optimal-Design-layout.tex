@@ -1,0 +1,415 @@
+\documentclass[ASNA,twocolumn]{USG}
+\usepackage{anyfontsize} %
+\usepackage{enumitem}
+\usepackage{array}
+
+\usepackage{colortbl}   % For coloring table lines
+\usepackage{xcolor}     % For color definitions
+
+\usepackage{steinmetz}
+
+
+
+\graphicspath{{./images/}}
+\specialissue{Campus-DDoS-SDN: un banco de pruebas basado en Python para la detección de ataques DDoS multivector en redes de campus definidas por software}
+
+\articletype{ARTÍCULO ORIGINAL}%
+\subarticletype{Redes y Seguridad definidas por software}
+
+\received{25 November 2026}
+\revised{25 November 2026}
+\accepted{25 November 2026}
+\journal{Journal of Computer Networks and Communications}
+\volume{0}
+\copyyear{2026}
+\startpage{1}
+\articledoi{10.1002/0000}
+
+%\raggedbottom
+
+%%
+%\renewcommand\ShowFrameLinethickness{0.15pt}
+%\renewcommand*\ShowFrameColor{\color{red}}
+
+
+\begin{document}
+\title{Campus-DDoS-SDN: un banco de pruebas basado en Python para la detección de ataques DDoS multivector en redes de campus definidas por software}
+%\subtitle{Subtitle}
+\transtitle{Campus-DDoS-SDN: Multi-vector DDoS detection in software-defined campus networks}
+%\subtranstitle{}
+\author[1]{Cristhian M. Casas}[https://orcid.org/0009-0000-9070-9010][\linkedin{https://www.linkedin.com}]
+\author[2]{Alessandro P. Martínez}[][\linkedin{https://www.linkedin.com}]
+\author[3]{Anna C. Leiva}[https://orcid.org/0009-0003-2087-2148][\linkedin{https://www.linkedin.com}]
+\author[4]{Ricardo L. Lozano}[https://orcid.org/0000-0001-7037-2721][\linkedin{https://www.linkedin.com/in/ricardollanoslozano/}]
+\author[5]{Jaime S. Terrel}[https://orcid.org/0000-0002-0285-0899]
+\author[6]{Henry M. Quispe}[https://orcid.org/0000-0003-3055-9166]
+
+
+%\author[6]{Alexis Conway}[https://orcid.org/0000-0001-7037-2721]
+
+%\author[7]{Uttara Chakraborty}[https://orcid.org/0000-0001-7037-2721]
+
+%\author[8]{Kathleen T. Daniels}[https://orcid.org/0000-0001-7037-2721]
+
+%\author[9]{Gelo de la Cruz}[https://orcid.org/0000-0001-7037-2721]
+
+%\author[10]{Laura Ferrer-Font}[https://orcid.org/0000-0001-7037-2721]
+
+%\author[11]{Andrew Filby}[https://orcid.org/0000-0001-7037-2721]
+
+%\author[12]{David M. Gravano}[https://orcid.org/0000-0001-7037-2721]
+
+%\author[13]{Michael D. Gregory}[https://orcid.org/0000-0001-7037-2721]
+
+%\author[14]{Christopher Hall}[https://orcid.org/0000-0001-7037-2721]
+
+%\author[15]{Christian Kukat}[https://orcid.org/0000-0001-7037-2721]
+
+%\author[16]{André Mozes}[https://orcid.org/0000-0001-7037-2721]
+
+%\author[17]{Diana Ordoñez-Rueda}[https://orcid.org/0000-0001-7037-2721]
+
+%\author[18]{Eva Orlowski-Oliver}[https://orcid.org/0000-0001-7037-2721]
+
+%\author[19]{Isabella Pesce}[https://orcid.org/0000-0001-7037-2721]
+
+%\author[20]{Ziv Porat}[https://orcid.org/0000-0001-7037-2721]
+
+%\author[21]{Nicole J. Poulton}[https://orcid.org/0000-0001-7037-2721]
+
+%\author[22]{Kristen M. Reifel}[https://orcid.org/0000-0001-7037-2721]
+
+%\author[23]{Aja M. Rieger}[https://orcid.org/0000-0001-7037-2721]
+
+%\author[24]{Rachael T. C. Sheridan}[https://orcid.org/0000-0001-7037-2721]
+
+%\author[25]{Gert Van Isterdael}[https://orcid.org/0000-0001-7037-2721]
+
+%\author[14]{Rachael V. Walker}[https://orcid.org/0000-0001-7037-2721]
+
+\authormark{Casas \textsc{et al.}}
+\titlemark{Campus-DDoS-SDN: un banco de pruebas basado en Python para la detección de ataques DDoS multivector en redes de campus definidas por software}
+
+\address[1]{\orgdiv{Facultad de Ingeniería de Sistemas, }\orgname{Universidad Nacional del Centro del Perú, }%
+\orgaddress{\state{Huancayo, }\country{Perú}}}
+
+\address[2]{\orgdiv{Facultad de Ingeniería de Sistemas, }\orgname{Universidad Nacional del Centro del Perú, }%
+\orgaddress{\state{Huancayo, }\country{Perú}}}
+
+\address[3]{\orgdiv{Facultad de Ingeniería de Sistemas, }\orgname{Universidad Nacional del Centro del Perú, }%
+\orgaddress{\state{Huancayo, }\country{Perú}}}
+
+\address[4]{\orgdiv{Facultad de Ingeniería de Sistemas, }\orgname{Universidad Nacional del Centro del Perú, }%
+\orgaddress{\state{Huancayo, }\country{Perú}}}
+
+\address[5]{\orgdiv{Facultad de Ingeniería de Sistemas, }\orgname{Universidad Nacional del Centro del Perú, }%
+\orgaddress{\state{Huancayo, }\country{Perú}}}
+
+\address[6]{\orgdiv{Facultad de Ingeniería de Sistemas, }\orgname{Universidad Nacional del Centro del Perú, }%
+\orgaddress{\state{Huancayo, }\country{Perú}}}
+
+\corres{Cristhian M. Casas  (\email{cristhianmartinezcasas@gmail.com}) ~|~ Ricardo L. Lozano (\email{llanoslozano2005@gmail.com})}
+
+\editor{\textbf{Academic Editor:}  ~|~ \textbf{Guest Editor:} }
+
+ 
+
+\presentaddress{Este trabajo fue producido bajo el contexto de las redes SDN y ataques DDoS en una universidad pública}
+
+\fundingInfo{Esta investigación no recibió financiamiento externo.}
+
+\keywords{Redes definidas por software | machine learning | Detección de ataques DDoS | Mininet | Clasificación de tráfico de redº}
+
+\transkeywords{Software-defined networking | machine learning | DDoS attack detection | Mininet | network traffic classification}
+
+\input{numeros.tex}
+
+\abstract[ABSTRACT]{Las redes definidas por software (SDN) representan una práctica común en sistemas de gestión de TI empresariales dada su simplificada gestión y facilidad en uso, pero también representa un riesgo latente de que al ser vulneradas, terminen por vulnerar todos los servicios que dependan de dicha red. Los estudios con esta clase de redes generalmente suelen usar tráfico sintético, el cual socava el valor de los datos al no representar de manera fidedigna el tráfico real; o, por otra parte, incluyen una cantidad mínima de vectores. El presente estudio solventa estas dificultades al, primero, capturar tráfico real en una universidad pública por medio de 4 vectores: TCP-SYN, HTTP, Slowloris e ICMP , a la par de realizar la simulación de los ataques DDoS en un entorno dockerizado que emula las redes SDN de la universidad. La clasificación del tráfico se realizó por medio de 3 algoritmos de clasificación: Naive Bayes, Random Forest y la Regresión Logística. La captura del tráfico se realizó en sesiones de 120s por cada SDN a lo largo de 5 iteraciones, contando, en última instancia con 230,692 paquetes de red. Los resultados indican que los métodos de clasificación tuvieron resultados óptimos, con un mínimo de 0.997 en el F1 macro por parte de la regresión logística, y un 0.999 para el modelo de random forest y Naive Bayes. El estudio cumple su cometido al generar un dataset de tráfico de red multiclasse, y al establecer medios de clasificación que pueden ser ajustados mediante los datos propuestos. .}
+
+ \transabstract[transABSTRACT]{Software-defined networks (SDN) are a common practice in enterprise IT management systems due to their simplified management and ease of use, but they also pose a latent risk: if compromised, they could compromise all services that depend on that network. Studies of this type of network typically use synthetic traffic, which undermines the value of the data because it does not accurately represent real traffic; or, alternatively, they include only a minimal number of attack vectors. This study addresses these challenges by, first, capturing real traffic at a public university using four attack vectors: TCP-SYN, HTTP, Slowloris, and ICMP, while simultaneously simulating DDoS attacks in a Dockerized environment that emulates the university’s SDN networks. Traffic classification was performed using three classification algorithms: Naive Bayes, Random Forest, and Logistic Regression. Traffic was captured in 120-second sessions for each SDN over five iterations, ultimately yielding 230,692 network packets. The results indicate that the classification methods yielded optimal results, with a minimum F1 score of 0.997 for logistic regression and 0.999 for both the Random Forest and Naive Bayes models.  The study achieves its objective by generating a multclass network traffic dataset and by establishing classification methods that can be fine-tuned using the proposed data.}
+
+%\abbr{CICFlowMeter, OpenFlow, SDN, DDoS, HTTP, ICMP, SYN, Ryu, Mininet, ML.}  % overlaps body text in two-column layout
+
+
+
+
+% Moved to the back matter (Author Contributions / Acknowledgments): in the two-column layout these
+% footer boxes overlap the body text on page 1.
+%\contributed{All authors contributed to the design, implementation, validation and writing of the manuscript.}
+%\dedicated{Dedicated to reproducible SDN research and applied network security education.}
+
+\copyright{This is an open access article under the terms of the \href{Creative Commons Attribution-NonCommercial}{Creative Commons Attribution-NonCommercial} License, which permits use, distribution and reproduction in any medium, provided the
+original~work~is~properly cited and is not used for commercial purposes.
+\\[5pt]
+  \textcopyright~2026 The Author(s) \textit{Journal of Computer Networks and Communications} published by Wiley Periodicals LLC.}
+
+%\openaccessstatement
+
+\maketitle
+% In two-column mode \twocolumn[\@maketitle] resets the column height, so the
+% class's own \enlargethispage is lost; re-apply it to keep page-1 text clear of the footer.
+\makeatletter\foot@measure\enlargethispage{-\foot@raise}\makeatother
+%\afterpage{\aftergroup\restoregeometry}
+
+%\onecolumn
+
+\section{Introduction}\label{sec:intro}
+
+Las redes definidas por software (SDN) separan el plano de control del plano de datos y ponen toda la inteligencia de la red en un controlador central \citep{kreutz2015sdn}. Eso facilita administrar la red, pero también crea un problema. Si ese controlador se cae o se satura, toda la red que maneja se cae con él. Un ataque de denegación de servicio distribuido (DDoS) puede lograr exactamente eso, ya sea apuntando al controlador directamente, a los switches, o a algún servicio que corre sobre la red. Para detectar esos ataques a tiempo y no confundirlos con picos de tráfico normal, se necesitan datasets que vengan de entornos SDN reales y que estén bien etiquetados.
+
+El problema es que la mayoría de datasets públicos de detección de intrusiones, como NSL-KDD \citep{tavallaee2009nslkdd}, CICIDS2017 \citep{sharafaldin2018cicflowmeter} y CICDDoS2019 \citep{sharafaldin2019cicddos2019}, no se capturaron dentro de un entorno SDN. No tienen señales propias de OpenFlow, como cuántas entradas hay en la tabla de flujos o qué tan cargado está el controlador. Aun así se usan para entrenar detectores pensados para SDN, lo cual es un desajuste bastante claro. Algunos trabajos recientes intentaron resolverlo generando sus propios datasets dentro de Mininet con Ryu. Kumar y Gupta publicaron un dataset de inundación TCP-SYN \citep{kumar2025synflood} y luego uno de inundación ICMP \citep{kumar2026icmpfloodsdn}, donde el tráfico normal se capturó navegando sitios reales desde Mininet, como YouTube, Facebook y noticias, en vez de simular todo. Eso le da más realismo, pero trae dos limitaciones. Cada dataset cubre un solo tipo de ataque, y no se puede reproducir porque depende de lo que internet ofrezca en ese momento.
+
+Este trabajo, Campus-DDoS-SDN, busca resolver esas dos cosas. Se construyó un banco de pruebas que lanza cuatro tipos de ataque, inundación TCP-SYN, inundación HTTP, Slowloris e inundación ICMP, desde equipos ya comprometidos contra un portal web, todo dentro de una topología Mininet/Ryu que imita un campus universitario con switches core, una DMZ y un laboratorio por área académica. Lo importante es que los alumnos siguen usando el portal mientras el ataque ocurre, así que cada captura mezcla tráfico legítimo y malicioso contra el mismo objetivo, como pasaría en un incidente real. Las etiquetas se asignan por IP de origen, no por nombre de archivo, y cada ejecución también registra cómo afecta el ataque al portal desde el punto de vista del usuario, incluyendo respuesta HTTP, latencia y conexiones activas, además de indicadores a nivel de red como paquetes, bytes y tamaño de la tabla de flujos.
+
+Todo el entorno, incluyendo los generadores de tráfico, el portal web y el proceso de etiquetado, está empaquetado en una imagen Docker. Así no hace falta conexión a internet ni un sistema operativo específico para reproducirlo. El banco incluye dos formas de detectar ataques. Una trabaja por flujo individual usando características de CICFlowMeter, y la otra trabaja por ventana de tiempo agrupando métricas del portal y telemetría SDN segundo a segundo para detectar el ataque mientras está ocurriendo.
+
+Los aportes concretos de este trabajo son los siguientes.
+
+\begin{enumerate}[label=\roman*.]
+      \item Un dataset de DDoS con cuatro tipos de ataque distintos contra la misma víctima, dentro de una topología SDN con varios segmentos de red, en vez de un solo ataque contra una red plana.
+
+      \item Etiquetado por IP de origen que mantiene mezclado el tráfico legítimo y malicioso en la misma captura, más parecido a lo que pasa en un ataque real.
+
+      \item Métricas combinadas de red, con estadísticas de flujo vía CICFlowMeter, y de aplicación, con estado HTTP, latencia y conexiones saturadas, generadas automáticamente en cada ejecución.
+
+      \item Un entorno Docker reproducible con un solo comando, sin depender de internet en vivo, lo que resuelve el problema de reproducibilidad de datasets SDN basados en tráfico real.
+
+      \item Un clasificador de bosque aleatorio entrenado sin usar la dirección IP, junto con un pipeline listo para mezclar capturas Wireshark de tráfico benigno real con los ataques simulados.
+
+      \item Telemetría del controlador OpenFlow exportada en cada ejecución por una aplicación Ryu propia, que instala un flujo por IP de origen y muestrea periódicamente los contadores de la tabla de flujos, incluyendo paquetes, bytes y entradas activas. Esos datos se cruzan con las métricas del portal por ventana de tiempo y aportan las señales SDN que los datasets no-SDN no tienen.
+
+      \item Un dataset por ventana de tiempo con una fila por segundo que incluye contadores del portal y telemetría SDN, evaluado con validación cruzada leave-one-run-out sobre 20 corridas que cubren cinco perfiles de intensidad (normal, bajo, sigiloso, pulsos y rampa). El bosque aleatorio alcanza F1 macro = 0{,}918~$\pm$~0{,}149 y F1 binario = 0{,}942~$\pm$~0{,}107. La ablación muestra que la telemetría SDN aporta $+$0{,}092 de F1 macro frente a usar solo contadores de red, confirmando que las señales OpenFlow complementan la detección temprana.
+
+\end{enumerate}
+
+El hecho de que se haya alcanzado una alta precisión utilizando un único tipo de ataque y capturas independientes no demuestra que el detector sea capaz de reconocer el tráfico malicioso cuando los usuarios legítimos siguen utilizando el mismo servicio. Además, una evaluación basada en la navegación web en tiempo real varía de una ejecución a otra. Por lo tanto, el problema que se aborda es cómo construir un conjunto de datos reproducible que mezcle tráfico benigno con cuatro ataques contra el mismo sitio web, y que permita probar el modelo en un laboratorio distinto de los utilizados para entrenarlo.
+
+La cuestión es si las estadísticas de flujo —sin direcciones IP, puertos ni marcas de tiempo— nos permiten distinguir entre \texttt{BENIGN}, \texttt{synflood}, \texttt{httpflood}, \texttt{slowloris} y \texttt{icmpflood} en un entorno académico aún sin explorar. El objetivo general es implementar y evaluar esta base de datos en Docker. Los objetivos específicos son: (i) modelar una topología de campus; (ii) capturar tráfico mixto; (iii) convertir y etiquetar los archivos PCAP; (iv) medir el efecto sobre el portal y el contenedor; y (v) evaluar un bosque aleatorio con clasificación basada en laboratorio. La hipótesis de trabajo es que las características de tamaño, duración y tasa de los flujos permiten obtener una puntuación F1 macro superior a 0,90 en el laboratorio reservado. Esta hipótesis se comprueba primero a nivel interno; se propone y autoriza, como fase posterior, la validación utilizando tráfico real de la UNCP.
+
+\section{Materials and Methods}\label{sec:research}
+
+  \subsection{Workflow}
+
+    Todo el experimento se lanza con un solo comando sobre la imagen Docker \texttt{ataque-sdn}. Dentro del contenedor se levantan, en orden, el controlador Ryu, Open vSwitch y la topología Mininet; luego se ejecuta el escenario pedido y se recogen las salidas. El flujo completo va del campus emulado a los dos datasets etiquetados (por flujo y por ventana de tiempo) y a sus detectores (Fig.~\ref{fig:metodologia}).
+
+    \begin{figure*}[t]
+      \centering
+      \includegraphics[width=\textwidth]{Metodologia.png} \caption{Pipeline del experimento: del campus emulado a los dos datasets (por flujo y por ventana) y sus detectores. La etiqueta se asigna por emisor, no por archivo..}
+      
+      \label{fig:metodologia}
+    \end{figure*}
+
+  \subsection{Topology and Population}
+
+  La topología reproduce un campus reducido: un módem de borde, un switch \emph{core}, una DMZ que aloja el portal web (la víctima, \texttt{10.0.0.10}) y un laboratorio por área académica, conectados por siete switches Open vSwitch gobernados por Ryu. Cada laboratorio tiene cuatro alumnos y dos PC comprometidas (20 alumnos y 10 PC infectadas en total). El centro de mando (C2) queda del lado de internet del módem (\texttt{192.168.9.10}); todo el campus vive en \texttt{10.0.0.0/8}. Durante un ataque los alumnos siguen pidiendo páginas del portal, y el navegador del operador entra como un cliente benigno más (\texttt{http://127.0.0.1:8080/} $\rightarrow$ \texttt{10.9.0.1}). El ataque no sale del contenedor.
+
+  \begin{figure*}[t]
+      \centering
+      \includegraphics[width=\textwidth]{topology.png} \caption{Topología real de la universidad pública. Para el estudio se considerarón los apartados "02 CENTRO DE DATOS" y "03 CAMPUS UNIVERSITARIO". El modelo considera la adición de PCs en cada pabellón las cuales pertenecen a alumnos que navegan de manera ordinaria (4 por pabellón), así como PCs  infectadas (2 por pabellón) que emulan ataques DDoS hacia el portal institucional.}
+      
+      \label{fig:topology}
+\end{figure*}
+
+
+  \subsection{Mixed Traffic Generation}
+
+  Las PC comprometidas lanzan uno de cuatro vectores: inundación TCP-SYN (\texttt{hping3}), inundación HTTP, Slowloris (\texttt{slowhttptest}) e inundación ICMP. Los floods sostenidos (SYN e ICMP) corren en un bucle con \texttt{timeout} que relanza el generador cada 5~s para que el ritmo no decaiga; el ICMP usa el \texttt{ping} del kernel, que sostiene la tasa mejor que el modo \texttt{--icmp} de \texttt{hping3} sobre Open vSwitch. Como el tráfico legítimo nunca se detiene, cada captura mezcla flujos benignos y maliciosos contra el mismo portal. El banco se orquesta con \texttt{scripts/docker/run\_scenario.sh}, que levanta un escenario o los cinco.
+
+  \subsection{Capture and Measurement}
+
+  Cada escenario deja, además del \texttt{pcap} tomado en la interfaz del portal, tres fuentes sincronizadas por segundo: una sonda del alumno (código HTTP, latencia y paquetes por segundo que percibe el portal), la telemetría del controlador OpenFlow, y el consumo del contenedor (CPU, memoria y red) vía \texttt{docker stats}. La telemetría SDN la produce una aplicación Ryu propia (\texttt{flow\_monitor\_13.py}) que, además de reenviar, instala un flujo por cada tripleta (IP origen, IP destino, protocolo) y muestrea periódicamente los contadores de esos flujos en el switch (paquetes, bytes y entradas activas). Los contadores se leen del plano de datos del switch para que reflejen el volumen real incluso bajo un flood sostenido, condición necesaria para que la señal de protocolo (en
+  particular la de ICMP) no se pierda en la telemetría.
+
+  \subsection{Tagged by Source IP}
+  La verdad fundamental se asigna por emisor, no por archivo de captura. Un flujo es \texttt{BENIGN} salvo que su IP de origen sea una PC comprometida y el escenario no sea el \texttt{baseline}; en ese caso lleva el nombre del ataque. Así el alumno, el portal y todo el \texttt{baseline} quedan \texttt{BENIGN} incluso dentro de una captura de ataque. Las IP comprometidas vienen en el JSON que acompa\~na a cada \texttt{pcap}.
+
+  \subsection{Two datasets, two tasks}
+
+  Del tráfico capturado se derivan dos conjuntos complementarios. \emph{Por flujo} (\texttt{pcap\_to\_csv.py}): el tráfico TCP y UDP pasa por CICFlowMeter, que produce estadísticas bidireccionales; el ICMP, queno entra en ese filtro, lo cierra un agrupador propio a los 10~s (sin ese corte cada PC dejaría un único flujo largísimo y la clase quedaría con muy pocas filas). A cada flujo se le a\~naden columnas \texttt{sdn\_*} derivadas de la telemetría OpenFlow, cruzadas por IP de origen. Antes de entrenar se descartan la IP origen, la IP destino, los puertos y la marca de tiempo, para que el modelo aprenda comportamiento y no identidad de la máquina; los valores infinitos o vacíos pasan a cero y se quita toda columna constante. El modelo es un bosque de 200 árboles con peso por clase, porque la inundación SYN domina el conjunto. \emph{Por ventana de tiempo} (\texttt{build\_windows.py}): una fila por segundo que agrega los contadores del portal y la telemetría SDN del intervalo (entropía de las IP de origen, concentración del tráfico, crecimiento de la tabla de flujos y paquetes por protocolo), para la detección \emph{mientras el ataque ocurre}.
+
+
+  \subsection{Evaluation Protocol}
+
+  Nunca se usa una partición aleatoria, porque ventanas y flujos vecinos están correlacionados. El modelo por flujo (\texttt{analisis\_completo.py}) se evalúa con un \emph{holdout} de laboratorio: entrenan cuatro áreas académicas (185\,127 flujos) y se prueba sobre una no vista, Ciencias Agrarias (45\,550 flujos). El detector por ventana se evalúa con validación cruzada \emph{leave-one-run-out} cuando hay dos o más ejecuciones. Para obtener media y desviación el banco ejecuta \texttt{run\_scenario.sh repeat N} o \texttt{dificil N}, que repiten los escenarios con semillas e intensidades distintas (registradas en el \texttt{meta.json} de cada ejecución). El clasificador por flujo usa cinco ejecuciones de 120~s por escenario; el detector por ventana usa 20 corridas que combinan cinco perfiles de intensidad (normal, bajo, sigiloso, pulsos y rampa), más cuatro ataques nunca vistos reservados solo para prueba.
+
+  \subsection{Software and Hardware requirements}
+
+  El banco corre en un contenedor Ubuntu 24.04; las versiones de la tabla se leyeron dentro de la imagen \texttt{ataque-sdn}. Los modelos se entrenan al correr los scripts de análisis (no son artefactos pre-entrenados): el detector reportado se obtuvo con Python 3.10.12, scikit-learn 0.23.2, pandas 1.3.5, numpy 1.21.5 y matplotlib 3.5.1. Ryu usa Python 3.9.25 en un entorno virtual separado.
+
+  \begin{center}
+    \begin{table*}[!ht]%
+      \caption{Requisitos del banco de pruebas.}\label{tbl:testbed}
+
+      \begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccc@{\extracolsep\fill}}
+      \toprule
+      &\multicolumn{2}{@{}c}{\textbf{Spanned heading$^{\tnote{\bf a}}$}} & \multicolumn{2}{@{}c}{\textbf{Spanned heading$^{\tnote{\bf b}}$}} \\\cmidrule{2-3}\cmidrule{4-5}
+      \textbf{No.} & \textbf{Descrición}  & \textbf{Herramienta}  & {\textbf{Versión}}  \\
+      \midrule
+              \midrule
+            1 & Emulador de red & Mininet & 2.3.0 \\
+            2 & Switch virtual & Open vSwitch & 3.3.9 \\
+            3 & Controlador SDN & Ryu & 4.34 \\
+            4 & inundación SYN e ICMP & hping3 & 3.0.0-alpha-2 \\
+            5 & Ataque de baja tasa & slowhttptest & 1.9.0 \\
+            6 & Captura de paquetes & tcpdump & 4.99.4 \\
+            7 & pcap a CSV & CICFlowMeter & 0.5.0 \\
+            8 & Sistema del contenedor & Ubuntu & 24.04 \\
+      \bottomrule
+      \end{tabular*}
+    \end{table*}
+  \end{center}
+
+  Para repetir la ejecución basta una computadora de escritorio común, con 8 núcleos y 16~GB de RAM. Docker Desktop puede instalarse en Windows 11 o en Ubuntu. Al contenedor se le asignan 6 CPU y 8~GB, y dentro corre Ubuntu 24.04. Open vSwitch usa el \emph{datapath} de kernel cuando el módulo \texttt{openvswitch} está disponible en el host, y cae automáticamente al \emph{datapath} userspace (\texttt{netdev}) en caso contrario; la telemetría de flujo refleja correctamente los floods sostenidos en ambos modos.
+
+\section{Resultados y panorama de impacto}\label{sec:impact}
+
+El banco es completamente reproducible: se repite con semillas controladas, mezcla alumno y ataque en la misma captura, y produce dos pipelines de detección complementarios. El clasificador por flujo alcanza un F1 macro de \Fmacro{} en el laboratorio de Ciencias Agrarias, retenido del entrenamiento. El detector por ventana, evaluado con leave-one-run-out sobre 20 corridas que cubren cinco perfiles de intensidad, obtiene F1 macro = 0{,}918~$\pm$~0{,}149. Con autorización institucional, el mismo pipeline admite tráfico benigno real (Wireshark) sin sacar el ataque del contenedor.
+
+  \subsection{Composición del dataset por flujo}
+
+  Los CSV de las cinco ejecuciones suman 230\,692 flujos: 143\,133 \texttt{synflood}, 46\,728 \texttt{BENIGN}, 36\,595 \texttt{httpflood}, 3\,598 \texttt{slowloris} y 638 \texttt{icmpflood}. Esta distribución explica la decisión de ponderar las clases durante el entrenamiento; a diferencia de ejecuciones previas, la clase ICMP reúne ahora suficientes flujos (129 en el laboratorio retenido) para informarse. Además, las capturas de ataque conservan una franja benigna, correspondiente a alumnos que siguen usando el portal.
+
+  \subsection{Impacto sobre el portal}
+  \input{tabla_sonda.tex}
+
+  SYN genera la mayor tasa, 715 paquetes/s, pero la sonda mantiene las 120 respuestas HTTP 200. HTTP flood eleva la latencia media de 402 a 644~ms. Slowloris produce solo 83 paquetes/s, pero ocupa las conexiones disponibles: falla en 111 de 112 intentos. Por tanto, la tasa de paquetes por sí sola no describe el impacto de aplicación.
+
+  \subsection{Rendimiento del clasificador por flujo}
+  \input{tabla_resultados.tex}
+
+  El F1 macro en Agrarias es \Fmacro{} y el F1 binario \texttt{BENIGN} frente a ataque es 1{,}000. Entre las variables de mayor peso aparecen tanto estadísticas de CICFlowMeter (la media y la variabilidad de la longitud de paquete de ida y el tamaño medio del segmento de ida) como columnas derivadas de la telemetría OpenFlow cruzada por IP de origen (\texttt{sdn\_avg\_pkt\_bytes}, \texttt{sdn\_bytes}, \texttt{sdn\_pkts}). Esto es coherente con los escenarios --SYN genera segmentos pequeños y repetidos, HTTP intercambia solicitudes y respuestas completas, y Slowloris sostiene conexiones con poco tráfico-- y muestra que las señales SDN aportan también a nivel de flujo individual.
+
+
+  \subsection{Detección temprana por ventana de tiempo}
+
+  El dataset por ventana contiene 11\,698 ventanas de un segundo, distribuidas en 20 corridas que combinan cinco perfiles de intensidad (normal, bajo, sigiloso, pulsos y rampa). BENIGN reúne 5\,175 ventanas y cada vector de ataque entre 1\,573 y 1\,652 (Fig.~\ref{fig:ventanas_clase}). Para medir la generalización, el dataset reserva además cuatro ataques nunca vistos --\texttt{ackflood}, \texttt{udpflood}, \texttt{slowpost} y \texttt{multivector}-- que solo aparecen en prueba. Cada escenario dura 120~s por corrida.
+
+  \begin{center}
+      \includegraphics[width=\columnwidth]{ventanas_por_clase.png}
+      \captionof{figure}{Distribución de ventanas por clase en el dataset de detección temprana.}\label{fig:ventanas_clase}
+  \end{center}
+
+  Fig.~\ref{fig:packets_scenario} muestra la distribución de la tasa de paquetes al portal por segundo en todas las ejecuciones. Synflood presenta la tasa más alta y consistente. Httpflood tiene una mediana menor pero con outliers extremos, reflejando la variabilidad en la intensidad entre ejecuciones. Slowloris es el más llamativo: su mediana es baja, similar al baseline, pero presenta outliers elevados; esto es coherente con su naturaleza de ataque de agotamiento de conexiones, node volumen. Esta dispersión confirma que la tasa de paquetes por sí sola no basta para distinguir todos los ataques, lo que motiva el uso de features combinadas de red, portal y telemetría SDN.
+
+    \begin{center}
+      \includegraphics[width=\columnwidth]{paquetes_escenario.png}
+      \captionof{figure}{Tasa de paquetes por segundo al portal por escenario. Slowloris y baseline pueden ser indistinguibles en volumen.}\label{fig:packets_scenario}
+    \end{center}
+
+  \begin{center}
+        \small
+        \captionof{table}{Comparación de modelos (leave-one-run-out, 20 folds).}
+        \label{tbl:comparacion_modelos}
+        \begin{tabular}{lcccc}
+              \hline
+              Modelo & Macro F1 & $\pm$ & F1 bin. & $\pm$ \\
+              \hline
+              Random Forest     & 0{,}918 & 0{,}149 & 0{,}942 & 0{,}107 \\
+              Gradient boosting    & 0{,}918 & 0{,}143 & 0{,}944 & 0{,}096 \\
+              Logistic Regression     & 0{,}901 & 0{,}183 & 0{,}896 & 0{,}194 \\
+              \hline
+        \end{tabular}
+  \end{center}
+
+  La Tabla~\ref{tbl:comparacion_modelos} compara los tres modelos evaluados. Los tres superan la hipótesis de trabajo (F1 macro $>$ 0{,}90), ahora sobre un dataset mucho más exigente que incluye perfiles de ataque sigilosos y de baja intensidad. El bosque aleatorio y el gradient boosting son equivalentes; la regresión logística, siendo un modelo lineal, muestra mayor varianza entre ejecuciones pero sigue siendo competitiva. Se selecciona el bosque aleatorio por su estabilidad y su capacidad de producir importancias de features interpretables.
+
+  \begin{center}
+      \small
+      \captionof{table}{Ablación de features (random forest).}
+      \label{tbl:ablacion}
+      \begin{tabular}{lcc}
+            \hline
+            Group & Macro F1 & $\pm$ \\
+            \hline
+            Solo red (8 features)   & 0{,}826 & 0{,}201 \\
+            Solo SDN (20 features)  & 0{,}810 & 0{,}224 \\
+            Todas (28 features)     & 0{,}918 & 0{,}149 \\
+            \hline
+      \end{tabular}
+  \end{center}
+
+  La Tabla~\ref{tbl:ablacion} y la Fig.~\ref{fig:ablacion} presentan la ablación de features. Las features de red solas alcanzan F1 = 0{,}826 ($\pm$0{,}201) y las SDN solas F1 = 0{,}810 ($\pm$0{,}224); ambas con alta variabilidad entre folds, porque los perfiles sigilosos son difíciles de separar con un solo grupo de señales. La combinación de ambos grupos eleva el F1 a 0{,}918 ($\pm$0{,}149). La telemetría OpenFlow aporta $+$0{,}092 de F1 macro sobre usar solo contadores de red, mostrando que las señales del controlador SDN tienen un rol complementario en la detección.
+
+  \begin{center}
+      \includegraphics[width=\columnwidth]{ablacion_features.png}
+      \captionof{figure}{Ablación de features: red, SDN y todas. Las barras de error indican la desviación estándar entre folds.}
+      \label{fig:ablacion}
+  \end{center}
+
+  \begin{center}
+        \small
+        \captionof{table}{Recall by class for the random forest (all features).}
+        \label{tbl:recall}
+        \begin{tabular}{lcc}
+              \hline
+              Class & Recall & $\pm$ \\
+              \hline
+              BENIGN     & 0{,}975 & 0{,}067 \\
+              httpflood  & 0{,}856 & 0{,}291 \\
+              icmpflood  & 0{,}984 & 0{,}044 \\
+              slowloris  & 0{,}966 & 0{,}079 \\
+              synflood   & 0{,}872 & 0{,}296 \\
+              \hline
+        \end{tabular}
+  \end{center}
+
+  La Tabla~\ref{tbl:recall} detalla el recall por clase. Sobre tráfico benigno los falsos positivos quedan en 2{,}5\%~$\pm$~6{,}7\%. Los recalls más altos son icmpflood (0{,}984) y slowloris (0{,}966); los dos floods con recall más bajo son httpflood (0{,}856) y synflood (0{,}872), porque bajo los perfiles sigilosos su firma se acerca al tráfico benigno. El tiempo hasta la primera alarma es 0{,}2~s para icmpflood, 0{,}6~s para slowloris, 1{,}4~s para synflood y 4{,}3~s para httpflood: aun en los perfiles difíciles el modelo reacciona en segundos.
+
+  La Fig.~\ref{fig:confusion} muestra la matriz de confusión acumulada sobre los 20 folds. La diagonal domina: 706 errores sobre 11\,698 ventanas (6{,}0\%), concentrados en ventanas de synflood y httpflood marcadas como benignas durante los perfiles sigilosos.
+
+  \begin{center}
+        \includegraphics[width=\columnwidth]{matriz_confusion.png}
+        \captionof{figure} {Matriz de confusión acumulada sobre los 20 folds. Los errores se concentran en ventanas de synflood y httpflood clasificadas como BENIGN bajo los perfiles sigilosos y de baja intensidad.}
+        \label{fig:confusion}
+  \end{center}
+
+  La Fig.~\ref{fig:features} presenta las diez features con mayor peso en el bosque. Las dos más discriminantes son \texttt{rx\_pps\_roll3} (media móvil de la tasa de paquetes al portal) y \texttt{conns\_roll3} (media móvil de conexiones), seguidas de métricas de servidor (\texttt{server\_rx\_pps}, \texttt{server\_conns}). A partir de la octava posición aparecen features SDN (\texttt{sdn\_frac\_icmp\_roll}, \texttt{sdn\_mean\_pkts\_per\_flow}, \texttt{sdn\_pkts\_icmp}), confirmando el aporte complementario de la telemetría OpenFlow.
+
+  \begin{center}
+      \includegraphics[width=\columnwidth]{features_importantes.png}
+      \captionof{figure}{Diez features con mayor importancia en el bosque aleatorio.}
+      \label{fig:features}
+  \end{center}
+  
+  \subsection{Consumo del Banco de Pruebas}
+
+  La CPU media del contenedor fue 40\% en baseline, 36\% en SYN, 71\% en HTTP, 313\% en Slowloris y 35\% en ICMP; en Docker, 100\% equivale aproximadamente a un núcleo. Slowloris ocupó cerca de tres de los seis núcleos asignados, mientras la memoria máxima observada se mantuvo en torno a 230~MiB (en HTTP flood). Estos valores miden todo el banco (Mininet, OVS, Ryu, portal y generadores), no solo
+  la víctima.
+
+\section{Discussion}\label{sec:discussion}
+ La prueba interna respalda la hipótesis de trabajo para cuatro clases defendibles: el macro F1 supera el 0,90 sin direcciones IP y se transfiere a un laboratorio independiente. No demuestra el despliegue en una red real ni la detección en línea. En los párrafos siguientes se compara este resultado con estudios recientes sobre ataques DDoS en redes SDN. Las cifras no son directamente comparables, ya que cada estudio utiliza un conjunto de datos, una tarea y una métrica diferentes, pero la comparación muestra en qué aspectos este banco de pruebas coincide con la práctica actual y en cuáles se desvía de ella.
+
+  \textbf{Fuente de datos.} Los estudios que se entrenan con conjuntos de datos públicos heredan sus limitaciones. Ataa et al.\ \citep{ataa2024insdn} alcanzan una precisión del 99,02 \% en InSDN con modelos CNN-LSTM y Transformer, pero fusionan cuatro tipos de ataque poco representados en una sola clase para aumentar la precisión. Fotse et al.\ \citep{fotse2025fedlad} informan de una precisión superior al 98 \% con aprendizaje federado en varios controladores, evaluada en parte en CICDDoS2019 y CICDoS2017, que no se capturaron dentro de SDN. Este trabajo se enfrenta al mismo desequilibrio con ICMP (120 flujos), pero lo mantiene como una clase separada y se abstiene de incluirlo en la cifra global, en lugar de fusionarlo para mejorar la cifra agregada.
+
+  \textbf{Entornos de prueba SDN.} El estudio más relevante es el de Mahar et al.\ \citep{mahar2026hybrid}, quienes también construyen su conjunto de datos sobre Ryu y Open vSwitch, extraen estadísticas de flujos y puertos de OpenFlow, y alcanzan una precisión del 99,36 \% con un modelo híbrido de bosque aleatorio y XGBoost. Su tarea es binaria. En este caso, el clasificador debe separar cuatro tipos de ataque del tráfico benigno que comparte la misma captura y la misma víctima, y se prueba en un entorno de laboratorio que nunca ha visto durante el entrenamiento, lo que explica una cifra más baja pero más exigente. Kumar y Gupta \citep{kumar2025synflood,kumar2026icmpfloodsdn} también generan datos de SDN en Mininet/Ryu, pero con un único vector de ataque por conjunto de datos y tráfico benigno de Internet en tiempo real que no se puede reproducir.
+
+  \textbf{Ataques de baja tasa.} Slowloris es el ataque que deja fuera de servicio el portal al generar la tasa de paquetes más baja (Tabla~\ref{tbl:sonda}). Al-Shukaili et al. \citep{alshukaili2025lddos} muestran cómo la precisión puede sobrevalorar el rendimiento en este tipo de ataque: su mejor modelo alcanza una precisión del 99,77 \%, pero un F1 del 95,45 \%, razón por la cual este trabajo presenta el F1 macro en lugar de la precisión. Ramírez-Martínez et al. \citep{ramirez2025p4slowloris} detectan Slowloris mediante aprendizaje automático (ML) y aprendizaje profundo (DL) en conmutadores P4, más cerca del plano de datos que un modelo del lado del controlador; esta es una dirección natural para sacar el detector por ventana de este trabajo de la evaluación fuera de línea.
+
+  En general, la clasificación de flujos por sí sola no es suficiente: SYN genera la mayor tasa de paquetes sin afectar a la disponibilidad, mientras que Slowloris deja el portal fuera de servicio con pocos paquetes. Ninguno de los estudios anteriores recoge el impacto en el servicio tal y como lo percibe un cliente, que es precisamente lo que aporta la sonda del portal.
+
+  \subsection{Limitaciones y mejoras futuras}
+  La tabla sigue calculándose a partir de estudiantes emulados. El conjunto de datos híbrido (Wireshark más ataque simulado) está listo en el código y se actualiza cuando llegan los archivos pcaps autorizados. El resultado por flujo que se presenta procede de una única ejecución de 120 s; el controlador \texttt{repeat} y la validación cruzada «leave-one-run-out» hacen ahora que la evaluación sea repetible, y se están regenerando las cifras de múltiples ejecuciones (media ± desviación estándar). El ICMP representa 120 flujos en el conjunto completo y 24 en la prueba de Agrarias, por lo que su F1 perfecto no se presenta como un resultado definitivo de la clase. El detector por ventana está diseñado para la detección temprana y utiliza la telemetría del controlador que emplearía un detector del lado de Ryu, pero sigue evaluando las ventanas ya capturadas de forma offline en lugar de ejecutarse dentro de Ryu. Trabajo futuro: presentar las cifras validadas de forma cruzada en múltiples ejecuciones y la ablación de SDN, repetir la prueba con el fondo de Wireshark y un escenario mixto de cuatro vectores, añadir más muestras de ICMP y trasladar el modelo entrenado «por ventana» al controlador para la detección en línea.
+
+  \section{Conclusions}
+  Campus-DDoS-SDN es un entorno de pruebas reproducible, que se ejecuta con un único comando, no depende de una conexión a Internet activa y genera un conjunto de datos de DDoS de múltiples clases en el que el tráfico benigno y cuatro vectores de ataque coexisten en la misma captura dirigida contra un único portal. El etiquetado basado en el origen conserva el tráfico benigno dentro de la captura atacada, y la partición basada en el laboratorio proporciona una prueba más exigente que una división aleatoria. En los flujos completados, un bosque aleatorio entrenado sin direcciones IP, puertos ni marcas de tiempo alcanza una puntuación macro F1 de \Fmacro en el laboratorio de Ciencias Agrícolas retenido; en el conjunto de datos basado en ventanas, permite la detección temprana con una puntuación F1 macro de 0{,}918 en 20 ejecuciones que abarcan cinco perfiles de intensidad (y hasta 0{,}764 cuando se omite un perfil completo del entrenamiento), donde la telemetría de OpenFlow aporta $+$0{,}092 y resulta decisiva para separar el ICMP del SYN. Esto confirma la contribución fundamental del estudio: las señales específicas de SDN, ausentes en los conjuntos de datos no SDN reutilizados, tienen un valor discriminatorio cuantificable.
+
+  La disponibilidad, la tasa de paquetes y la clasificación describen diferentes aspectos del incidente: solo Slowloris deja el portal fuera de línea a pesar de su baja tasa de paquetes. El resultado, obtenido utilizando estudiantes emulados, sirve de base para solicitar autorización para incorporar tráfico benigno real de la UNCP, sin eliminar el ataque del contenedor.
+
+\bmsubsection*{Author Contributions}
+All authors contributed to the design, implementation, validation and writing of the manuscript.
+
+\bmsubsection*{Acknowledgments}
+The authors thank the Universidad Nacional del Centro del Per\'u. This work is dedicated to reproducible SDN research and applied network security education.
+
+\bmsubsection*{Funding}
+This research received no external funding.
+
+\bmsubsection*{Conflicts of Interest}
+The authors declare no conflicts of interest.
+
+\bmsubsection*{Data Availability Statement}
+The testbed source code, the Docker environment, the labelling pipeline and the per-window datasets (CSV files under \texttt{data/processed}) are openly available at \url{https://github.com/CrisMC2/sdn-ddos-multiclass-detection}. The per-flow CSV files and packet captures can be regenerated with \texttt{scripts/docker/run\_scenario.sh}.
+
+\bibliography{references.bib}
+
+\end{document}
