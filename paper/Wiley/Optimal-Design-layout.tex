@@ -1,6 +1,7 @@
 \documentclass[ASNA,twocolumn]{USG}
 \usepackage{anyfontsize} %
 \usepackage{enumitem}
+\usepackage{etoolbox}
 \usepackage{array}
 
 \usepackage{colortbl}   % For coloring table lines
@@ -16,9 +17,9 @@
 \articletype{ORIGINAL ARTICLE}%
 \subarticletype{Software-defined networking and security}
 
-\received{25 November 2026}
-\revised{25 November 2026}
-\accepted{25 November 2026}
+\received{~}
+\revised{~}
+\accepted{~}
 \journal{Journal of Computer Networks and Communications}
 \volume{0}
 \copyyear{2026}
@@ -37,12 +38,12 @@
 %\subtitle{Subtitle}
 \transtitle{Campus-DDoS-SDN: Multi-vector DDoS detection in software-defined campus networks}
 %\subtranstitle{}
-\author[1]{Cristhian M. Casas}[https://orcid.org/0009-0000-9070-9010][\linkedin{https://www.linkedin.com}]
-\author[2]{Alessandro P. Martínez}[][\linkedin{https://www.linkedin.com}]
-\author[3]{Anna C. Leiva}[https://orcid.org/0009-0003-2087-2148][\linkedin{https://www.linkedin.com}]
-\author[4]{Ricardo L. Lozano}[https://orcid.org/0000-0001-7037-2721][\linkedin{https://www.linkedin.com/in/ricardollanoslozano/}]
-\author[5]{Jaime S. Terrel}[https://orcid.org/0000-0002-0285-0899]
-\author[6]{Henry M. Quispe}[https://orcid.org/0000-0003-3055-9166]
+\author[1]{Cristhian M. Casas}[https://orcid.org/0009-0000-9070-9010]
+\author[1]{Alessandro P. Martínez}[https://orcid.org/0009-0005-7779-0009]
+\author[1]{Anna C. Leiva}[https://orcid.org/0009-0003-2087-2148]
+\author[1]{Ricardo L. Lozano}[https://orcid.org/0000-0001-7037-2721]
+\author[1]{Jaime S. Terrel}[https://orcid.org/0000-0002-0285-0899]
+\author[1]{Henry M. Quispe}[https://orcid.org/0000-0003-3055-9166]
 
 
 %\author[6]{Alexis Conway}[https://orcid.org/0000-0001-7037-2721]
@@ -91,22 +92,10 @@
 \titlemark{Campus-DDoS-SDN: A Python-based testbed for multi-vector DDoS attack detection in software-defined campus networks}
 
 \address[1]{\orgdiv{Facultad de Ingeniería de Sistemas, }\orgname{Universidad Nacional del Centro del Perú, }%
-\orgaddress{\state{Huancayo, }\country{Perú}}}
+\orgaddress{\state{Huancayo 12006, }\country{Perú}}}
 
-\address[2]{\orgdiv{Facultad de Ingeniería de Sistemas, }\orgname{Universidad Nacional del Centro del Perú, }%
-\orgaddress{\state{Huancayo, }\country{Perú}}}
-
-\address[3]{\orgdiv{Facultad de Ingeniería de Sistemas, }\orgname{Universidad Nacional del Centro del Perú, }%
-\orgaddress{\state{Huancayo, }\country{Perú}}}
-
-\address[4]{\orgdiv{Facultad de Ingeniería de Sistemas, }\orgname{Universidad Nacional del Centro del Perú, }%
-\orgaddress{\state{Huancayo, }\country{Perú}}}
-
-\address[5]{\orgdiv{Facultad de Ingeniería de Sistemas, }\orgname{Universidad Nacional del Centro del Perú, }%
-\orgaddress{\state{Huancayo, }\country{Perú}}}
-
-\address[6]{\orgdiv{Facultad de Ingeniería de Sistemas, }\orgname{Universidad Nacional del Centro del Perú, }%
-\orgaddress{\state{Huancayo, }\country{Perú}}}
+% Single shared affiliation: the class appends an author separator after every address, so drop it here.
+\makeatletter\patchcmd{\jmkaddress}{\authorsep}{}{}{}\makeatother
 
 \corres{Cristhian M. Casas  (\email{cristhianmartinezcasas@gmail.com}) ~|~ Ricardo L. Lozano (\email{llanoslozano2005@gmail.com})}
 
@@ -116,7 +105,7 @@
 
 \presentaddress{This work was produced in the context of SDN and DDoS detection research at the Universidad Nacional del Centro del Perú}
 
-\fundingInfo{This research received no external funding.}
+%\fundingInfo{This research received no external funding.}
 
 \keywords{Software-defined networking | machine learning | DDoS attack detection | Mininet | network traffic classification}
 
@@ -147,8 +136,8 @@ original~work~is~properly cited and is not used for commercial purposes.
 
 \maketitle
 % In two-column mode \twocolumn[\@maketitle] resets the column height, so the
-% class's own \enlargethispage is lost; re-apply it to keep page-1 text clear of the footer.
-\makeatletter\foot@measure\enlargethispage{-\foot@raise}\makeatother
+% class's own \enlargethispage is lost; re-apply it (with the footer lowered, lift = 0pt) to keep page-1 text clear of the footer.
+\makeatletter\setlength{\foot@titlepage@lift}{0pt}\foot@measure\enlargethispage{-\foot@raise}\makeatother
 %\afterpage{\aftergroup\restoregeometry}
 
 %\onecolumn
