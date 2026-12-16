@@ -1282,9 +1282,9 @@ Volume\ \@jvol, Article ID\ \@artid, \thepage~pages\par%
 
 %beginv5
 \def\historykern#1{\gdef\history@kern{#1}}\historykern{\nobreakspace{}\kern.5\@p@t}
-\def\@dummy@received{\textcolor{black}{\textbf{Received:}\history@kern{}\history@kern{}\@received}}%
-\def\@dummy@revised{\textcolor{black}{\textbf{Revised:}\history@kern{}\history@kern{}\@revised}}%
-\def\@dummy@accepted{\textcolor{black}{\textbf{Accepted:}\history@kern{}\history@kern{}\@accepted}}%
+\def\@dummy@received{\textcolor{black}{\textbf{Recibido:}\history@kern{}\history@kern{}\@received}}%
+\def\@dummy@revised{\textcolor{black}{\textbf{Revisado:}\history@kern{}\history@kern{}\@revised}}%
+\def\@dummy@accepted{\textcolor{black}{\textbf{Aceptado:}\history@kern{}\history@kern{}\@accepted}}%
 \def\@dummy@pubdate{\textcolor{red}{Published\history@kern{}on:\history@kern{}\history@kern{}Added at production}}%
 %endv5
 
@@ -1451,7 +1451,7 @@ Volume\ \@jvol, Article ID\ \@artid, \thepage~pages\par%
 \let\@fundinginfo\empty
 \def\fundingInfo#1{%
   \gdef\@fundinginfo{{%
-    \reset@font\FIfont\textbf{Funding:} #1\par%
+    \reset@font\FIfont\textbf{Financiamiento:} #1\par%
   }}%
 }%
 
@@ -1513,7 +1513,7 @@ Volume\ \@jvol, Article ID\ \@artid, \thepage~pages\par%
 \gdef\printabstractpart{\vskip-18\@p@t%%
   \noindent{\reset@font\addressfont\jmkaddress\par}%
   \removelastskip\vskip10\@p@t%
-  \ifx\@corresinfo\empty\else{\reset@font\FIfont\textbf{Correspondence:~}\@corresinfo\par}\fi%
+  \ifx\@corresinfo\empty\else{\reset@font\FIfont\textbf{Correspondencia:~}\@corresinfo\par}\fi%
   \removelastskip\vskip4.25\@p@t%\@history@dates
   \ifx\@history@dates\empty\else{\@history@dates\par}\fi%
   \removelastskip\vskip4.25\@p@t%
@@ -1529,7 +1529,7 @@ Volume\ \@jvol, Article ID\ \@artid, \thepage~pages\par%
   \ifx\@fundinginfo\empty\else{\@fundinginfo}\fi%
   \removelastskip\vskip4.25\@p@t%
   %\ifx\@presentaddress\empty\else{\@presentaddress\par}\fi%
-  \ifx\@keywords\@empty\else\reset@font\FIfont\textbf{Keywords: }\@keywords\fi%
+  \ifx\@keywords\@empty\else\reset@font\FIfont\textbf{Palabras clave: }\@keywords\fi%
   %\removelastskip\vskip8\@p@t%
   %\ifx\@JELinfo\empty\else{\vskip2\@p@t\@JELinfo\par}\fi%
   \ifx\@abstract\@empty\else\@abstract\fi%
@@ -1971,7 +1971,7 @@ Volume\ \@jvol, Article ID\ \@artid, \thepage~pages\par%
    \bibliographystyle{WileyNJD-VANCOUVER}%
 %   \bibpunct{}{}{, }{s}{}{}%
 \renewcommand\@biblabel[1]{#1.}
-\renewcommand\refname{\fontsize{9}{11.5}\selectfont  References}
+\renewcommand\refname{\fontsize{9}{11.5}\selectfont  Referencias}
  \renewcommand{\bibfont}{\reset@font\fontfamily{\rmdefault}\fontsize{8.5}{11}\selectfont\baselineskip=10\@p@t}%
 \else%
 \if@AMArefstyle%
@@ -1980,7 +1980,7 @@ Volume\ \@jvol, Article ID\ \@artid, \thepage~pages\par%
 \renewcommand\@biblabel[1]{#1.}
  %%  \bibpunct{(}{)}{,}{n}{}{}%
 \setcitestyle{super}
-\renewcommand\refname{References}
+\renewcommand\refname{Referencias}
   \renewcommand{\bibfont}{\reset@font\fontfamily{\rmdefault}\fontsize{8.5}{11}\selectfont\baselineskip=10\@p@t}%
 \else%%
 \if@Chemistryrefstyle%
@@ -1989,7 +1989,7 @@ Volume\ \@jvol, Article ID\ \@artid, \thepage~pages\par%
    \renewcommand\@biblabel[1]{#1.}
    \bibpunct{[}{]}{,}{n}{}{}%
 \setcitestyle{open={[},close={]}}
-\renewcommand\refname{References}
+\renewcommand\refname{Referencias}
   \renewcommand{\bibfont}{\reset@font\fontfamily{\rmdefault}\fontsize{8.5}{11}\selectfont\baselineskip=10\@p@t}%
 \else%
 \if@AMSrefstyle%
@@ -1998,7 +1998,7 @@ Volume\ \@jvol, Article ID\ \@artid, \thepage~pages\par%
    \renewcommand\@biblabel[1]{#1.\enskip}
    \bibpunct{(}{)}{,}{}{}{}%
 \setcitestyle{numbers,square}
-\renewcommand\refname{References}
+\renewcommand\refname{Referencias}
   \renewcommand{\bibfont}{\reset@font\fontfamily{\rmdefault}\fontsize{8.5}{11}\selectfont\baselineskip=10\@p@t}%
 \else%
 \if@Harvardstyle%
@@ -2006,13 +2006,13 @@ Volume\ \@jvol, Article ID\ \@artid, \thepage~pages\par%
    \bibliographystyle{WileyNJD-Harvard}%
    \bibpunct{(}{)}{,}{}{}{}%
 %\setcitestyle{numbers,square}
-\renewcommand\refname{References}
+\renewcommand\refname{Referencias}
   \renewcommand{\bibfont}{\reset@font\fontfamily{\rmdefault}\fontsize{8.5}{11}\selectfont\baselineskip=10\@p@t}%
 \else%
 \if@Chicagostyle%
    \usepackage[authoryear]{NJDnatbib}%
    \bibliographystyle{wileyNJD-Chicago}%
-\renewcommand\refname{References}
+\renewcommand\refname{Referencias}
  \renewcommand{\bibfont}{\reset@font\fontfamily{\rmdefault}\fontsize{8.5}{11}\selectfont\baselineskip=10\@p@t}%
 \else%
 \if@MPSstyle%
@@ -2020,28 +2020,28 @@ Volume\ \@jvol, Article ID\ \@artid, \thepage~pages\par%
 \bibliographystyle{WileyNJD-MPS}
    \renewcommand\@biblabel[1]{#1.}
 %   \bibpunct{[}{]}{,}{n}{}{}%
-\renewcommand\refname{References}
+\renewcommand\refname{Referencias}
  \renewcommand{\bibfont}{\reset@font\fontfamily{\rmdefault}\fontsize{8.5}{11}\selectfont\baselineskip=10\@p@t}%
 \else%
 \if@APSstyle%
   \usepackage[numbers]{NJDnatbib}%
 \bibliographystyle{WileyNJD-APS}
    \renewcommand\@biblabel[1]{#1.}
-\renewcommand\refname{References}
+\renewcommand\refname{Referencias}
  \renewcommand{\bibfont}{\reset@font\fontfamily{\rmdefault}\fontsize{8.5}{11}\selectfont\baselineskip=10\@p@t}%
 \else%
 \if@MLAstyle%
    \usepackage{NJDnatbib}%
 \bibliographystyle{WileyNJD-MLA}
    \bibpunct{(}{)}{ and }{}{}{}%
-\renewcommand\refname{References}
+\renewcommand\refname{Referencias}
  \renewcommand{\bibfont}{\reset@font\fontfamily{\rmdefault}\fontsize{8.5}{11}\selectfont\baselineskip=10\@p@t}%
 \else%
 \if@APArefstyle
 %   \usepackage[natbibapa]{NJDapacite}%
     \usepackage[apaciteclassic]{NJDapacite}
    \bibliographystyle{WileyNJD-APA}%
-   \renewcommand\refname{References}
+   \renewcommand\refname{Referencias}
    \renewcommand{\APACrefbtitle}[2]{\textit{#2}}
  %  \bibpunct{(}{)}{; }{}{}{}%
    %%
@@ -2080,7 +2080,7 @@ Volume\ \@jvol, Article ID\ \@artid, \thepage~pages\par%
    \bibliographystyle{WileyNJD-VANCOUVER}%
 %   \bibpunct{}{}{, }{s}{}{}%
 \renewcommand\@biblabel[1]{#1.}
-\renewcommand\refname{\fontsize{10}{11.5}\selectfont  References}
+\renewcommand\refname{\fontsize{10}{11.5}\selectfont  Referencias}
  \renewcommand{\bibfont}{\reset@font\fontfamily{\rmdefault}\fontsize{9.5}{13}\selectfont\baselineskip=11\@p@t}%
 \else%
 \if@AMArefstyle%
@@ -2089,7 +2089,7 @@ Volume\ \@jvol, Article ID\ \@artid, \thepage~pages\par%
 \renewcommand\@biblabel[1]{#1.}
  %%  \bibpunct{(}{)}{,}{n}{}{}%
 \setcitestyle{super}
-\renewcommand\refname{References}
+\renewcommand\refname{Referencias}
   \renewcommand{\bibfont}{\reset@font\fontfamily{\rmdefault}\fontsize{9.5}{13}\selectfont\baselineskip=11\@p@t}%
 \else%%
 \if@Chemistryrefstyle%
@@ -2098,7 +2098,7 @@ Volume\ \@jvol, Article ID\ \@artid, \thepage~pages\par%
    \renewcommand\@biblabel[1]{#1.}
    \bibpunct{[}{]}{,}{n}{}{}%
 \setcitestyle{open={[},close={]}}
-\renewcommand\refname{References}
+\renewcommand\refname{Referencias}
   \renewcommand{\bibfont}{\reset@font\fontfamily{\rmdefault}\fontsize{9.5}{13}\selectfont\baselineskip=11\@p@t}%
 \else%
 \if@AMSrefstyle%TAj
@@ -2107,7 +2107,7 @@ Volume\ \@jvol, Article ID\ \@artid, \thepage~pages\par%
    \renewcommand\@biblabel[1]{#1.\enskip}
    \bibpunct{(}{)}{,}{}{}{}%
 \setcitestyle{numbers,square}
-\renewcommand\refname{References}
+\renewcommand\refname{Referencias}
   \renewcommand{\bibfont}{\reset@font\fontfamily{\rmdefault}\fontsize{9.5}{13}\selectfont\baselineskip=11\@p@t}%
 \else%
 \if@Harvardstyle%
@@ -2115,13 +2115,13 @@ Volume\ \@jvol, Article ID\ \@artid, \thepage~pages\par%
    \bibliographystyle{WileyNJD-Harvard}%
    \bibpunct{(}{)}{,}{}{}{}%
 %\setcitestyle{numbers,square}
-\renewcommand\refname{References}
+\renewcommand\refname{Referencias}
   \renewcommand{\bibfont}{\reset@font\fontfamily{\rmdefault}\fontsize{9.5}{13}\selectfont\baselineskip=11\@p@t}%
 \else%
 \if@Chicagostyle%
    \usepackage[authoryear]{NJDnatbib}%
    \bibliographystyle{wileyNJD-Chicago}%
-\renewcommand\refname{References}
+\renewcommand\refname{Referencias}
  \renewcommand{\bibfont}{\reset@font\fontfamily{\rmdefault}\fontsize{9.5}{13}\selectfont\baselineskip=11\@p@t}%
 \else%
 \if@MPSstyle%
@@ -2129,28 +2129,28 @@ Volume\ \@jvol, Article ID\ \@artid, \thepage~pages\par%
 \bibliographystyle{WileyNJD-MPS}
    \renewcommand\@biblabel[1]{#1.}
 %   \bibpunct{[}{]}{,}{n}{}{}%
-\renewcommand\refname{References}
+\renewcommand\refname{Referencias}
  \renewcommand{\bibfont}{\reset@font\fontfamily{\rmdefault}\fontsize{9.5}{13}\selectfont\baselineskip=11\@p@t}%
 \else%
 \if@APSstyle%
   \usepackage[numbers]{NJDnatbib}%
 \bibliographystyle{WileyNJD-APS}
    \renewcommand\@biblabel[1]{#1.}
-\renewcommand\refname{References}
+\renewcommand\refname{Referencias}
  \renewcommand{\bibfont}{\reset@font\fontfamily{\rmdefault}\fontsize{9.5}{13}\selectfont\baselineskip=11\@p@t}%
 \else%
 \if@MLAstyle%
    \usepackage{NJDnatbib}%
 \bibliographystyle{WileyNJD-MLA}
    \bibpunct{(}{)}{ and }{}{}{}%
-\renewcommand\refname{References}
+\renewcommand\refname{Referencias}
  \renewcommand{\bibfont}{\reset@font\fontfamily{\rmdefault}\fontsize{9.5}{13}\selectfont\baselineskip=11\@p@t}%
 \else%
 \if@APArefstyle
 %   \usepackage[natb`ibapa]{NJDapacite}%
     \usepackage[apaciteclassic]{NJDapacite}
    \bibliographystyle{WileyNJD-APA}%
-   \renewcommand\refname{References}
+   \renewcommand\refname{Referencias}
    \renewcommand{\APACrefbtitle}[2]{\textit{#2}}
  %  \bibpunct{(}{)}{; }{}{}{}%
    %%
