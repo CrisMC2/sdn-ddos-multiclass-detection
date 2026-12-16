@@ -1,6 +1,7 @@
 \documentclass[ASNA,twocolumn]{USG}
 \usepackage{anyfontsize} %
 \usepackage{enumitem}
+\usepackage{etoolbox}
 \usepackage{array}
 
 \usepackage{colortbl}   % For coloring table lines
@@ -16,9 +17,9 @@
 \articletype{ARTÍCULO ORIGINAL}%
 \subarticletype{Redes y Seguridad definidas por software}
 
-\received{25 de noviembre de 2026}
-\revised{25 de noviembre de 2026}
-\accepted{25 de noviembre de 2026}
+\received{~}
+\revised{~}
+\accepted{~}
 \journal{Journal of Computer Networks and Communications}
 \volume{0}
 \copyyear{2026}
@@ -37,21 +38,21 @@
 %\subtitle{Subtitle}
 \transtitle{Campus-DDoS-SDN: Multi-vector DDoS detection in software-defined campus networks}
 %\subtranstitle{}
-\author[1]{Cristhian M. Casas}[https://orcid.org/0009-0000-9070-9010][\linkedin{https://www.linkedin.com}]
-\author[2]{Alessandro P. Martínez}[][\linkedin{https://www.linkedin.com}]
-\author[3]{Anna C. Leiva}[https://orcid.org/0009-0003-2087-2148][\linkedin{https://www.linkedin.com}]
-\author[4]{Ricardo L. Lozano}[https://orcid.org/0000-0001-7037-2721][\linkedin{https://www.linkedin.com/in/ricardollanoslozano/}]
-\author[5]{Jaime S. Terrel}[https://orcid.org/0000-0002-0285-0899]
-\author[6]{Henry M. Quispe}[https://orcid.org/0000-0003-3055-9166]
+\author[1]{Cristhian M. Casas}[https://orcid.org/0009-0000-9070-9010]
+\author[1]{Alessandro P. Martínez}[https://orcid.org/0009-0005-7779-0009]
+\author[1]{Anna C. Leiva}[https://orcid.org/0009-0003-2087-2148]
+\author[1]{Ricardo L. Lozano}[https://orcid.org/0000-0001-7037-2721]
+\author[1]{Jaime S. Terrel}[https://orcid.org/0000-0002-0285-0899]
+\author[1]{Henry M. Quispe}[https://orcid.org/0000-0003-3055-9166]
 
 
-%\author[6]{Alexis Conway}[https://orcid.org/0000-0001-7037-2721]
+%\author[1]{Alexis Conway}[https://orcid.org/0000-0001-7037-2721]
 
-%\author[7]{Uttara Chakraborty}[https://orcid.org/0000-0001-7037-2721]
+%\author[1]{Uttara Chakraborty}[https://orcid.org/0000-0001-7037-2721]
 
-%\author[8]{Kathleen T. Daniels}[https://orcid.org/0000-0001-7037-2721]
+%\author[1]{Kathleen T. Daniels}[https://orcid.org/0000-0001-7037-2721]
 
-%\author[9]{Gelo de la Cruz}[https://orcid.org/0000-0001-7037-2721]
+%\author[1]{Gelo de la Cruz}[https://orcid.org/0000-0001-7037-2721]
 
 %\author[10]{Laura Ferrer-Font}[https://orcid.org/0000-0001-7037-2721]
 
@@ -91,22 +92,9 @@
 \titlemark{Campus-DDoS-SDN: un banco de pruebas basado en Python para la detección de ataques DDoS multivector en redes de campus definidas por software}
 
 \address[1]{\orgdiv{Facultad de Ingeniería de Sistemas, }\orgname{Universidad Nacional del Centro del Perú, }%
-\orgaddress{\state{Huancayo, }\country{Perú}}}
+\orgaddress{\state{Huancayo 12006, }\country{Perú}}}
 
-\address[2]{\orgdiv{Facultad de Ingeniería de Sistemas, }\orgname{Universidad Nacional del Centro del Perú, }%
-\orgaddress{\state{Huancayo, }\country{Perú}}}
-
-\address[3]{\orgdiv{Facultad de Ingeniería de Sistemas, }\orgname{Universidad Nacional del Centro del Perú, }%
-\orgaddress{\state{Huancayo, }\country{Perú}}}
-
-\address[4]{\orgdiv{Facultad de Ingeniería de Sistemas, }\orgname{Universidad Nacional del Centro del Perú, }%
-\orgaddress{\state{Huancayo, }\country{Perú}}}
-
-\address[5]{\orgdiv{Facultad de Ingeniería de Sistemas, }\orgname{Universidad Nacional del Centro del Perú, }%
-\orgaddress{\state{Huancayo, }\country{Perú}}}
-
-\address[6]{\orgdiv{Facultad de Ingeniería de Sistemas, }\orgname{Universidad Nacional del Centro del Perú, }%
-\orgaddress{\state{Huancayo, }\country{Perú}}}
+\makeatletter\patchcmd{\jmkaddress}{\authorsep}{}{}{}\makeatother
 
 \corres{Cristhian M. Casas  (\email{cristhianmartinezcasas@gmail.com}) ~|~ Ricardo L. Lozano (\email{llanoslozano2005@gmail.com})}
 
@@ -116,7 +104,7 @@
 
 \presentaddress{Este trabajo fue producido bajo el contexto de las redes SDN y ataques DDoS en una universidad pública}
 
-\fundingInfo{Esta investigación no recibió financiamiento externo.}
+%\fundingInfo{Esta investigación no recibió financiamiento externo.}
 
 \keywords{Redes definidas por software | machine learning | Detección de ataques DDoS | Mininet | Clasificación de tráfico de red}
 
@@ -124,9 +112,9 @@
 
 \input{numeros.tex}
 
-\abstract[RESUMEN]{Las redes definidas por software (SDN) simplifican la gestión de las redes de campus, pero la centralización del control también convierte al controlador y a los servicios alojados en un blanco atractivo para los ataques de denegación de servicio distribuido (DDoS). Los datasets SDN existentes suelen cubrir un único vector de ataque o dependen de tráfico de internet en vivo que no puede reproducirse. Este trabajo presenta Campus-DDoS-SDN, un banco de pruebas reproducible en Docker que emula una SDN de campus universitario (Mininet, Open vSwitch y Ryu) con cinco laboratorios, 20 hosts benignos de estudiantes y 10 hosts comprometidos. Cuatro vectores de ataque (inundación TCP-SYN, inundación HTTP, Slowloris e inundación ICMP) se lanzan contra un único portal web mientras los usuarios legítimos siguen navegando, y el tráfico se etiqueta por IP de origen. El banco de pruebas también registra la telemetría OpenFlow del controlador y el impacto en el servicio percibido por un cliente. Un detector por ventanas de tiempo se evaluó con validación cruzada leave-one-run-out sobre 20 corridas que cubren cinco perfiles de intensidad (11{,}698 ventanas de un segundo), alcanzando un F1 macro de 0.918~$\pm$~0.149 con un bosque aleatorio. Una ablación de características muestra que la telemetría SDN aporta +0.092 de F1 macro respecto a los contadores de red por sí solos. Entre los cuatro ataques, solo Slowloris dejó el portal fuera de línea a pesar de su baja tasa de paquetes, por lo que la tasa de paquetes por sí sola no describe el impacto en la aplicación. La validación con tráfico real del campus queda como trabajo futuro.}
+\abstract[RESUMEN]{Las redes definidas por software (SDN) simplifican la gestión de las redes de campus, pero la centralización del control también convierte al controlador y a los servicios alojados en un blanco atractivo para los ataques de denegación de servicio distribuido (DDoS). Los datasets SDN existentes suelen cubrir un único vector de ataque o dependen de tráfico de internet en vivo que no puede reproducirse. Este trabajo presenta Campus-DDoS-SDN, un banco de pruebas reproducible en Docker que emula una SDN de campus universitario (Mininet, Open vSwitch y Ryu) con cinco laboratorios, 20 hosts benignos de estudiantes y 10 hosts comprometidos. Cuatro vectores de ataque (inundación TCP-SYN, inundación HTTP, Slowloris e inundación ICMP) se lanzan contra un único portal web mientras los usuarios legítimos siguen navegando, y el tráfico se etiqueta por IP de origen. El banco de pruebas también registra la telemetría OpenFlow del controlador y el impacto en el servicio percibido por un cliente. Un detector por ventanas de tiempo se evaluó con validación cruzada leave-one-run-out sobre 20 corridas que cubren cinco perfiles de intensidad (11{,}698 ventanas de un segundo), alcanzando un F1 macro de 0.918~$\pm$~0.149 con un bosque aleatorio. Una ablación de características muestra que la telemetría SDN aporta +0.092 de F1 macro respecto a los contadores de red por sí solos. Entre los cuatro ataques, solo Slowloris dejó el portal fuera de línea a pesar de su baja tasa de paquetes, por lo que la tasa de paquetes por sí sola no describe el impacto en la aplicación.}
 
- \transabstract[transABSTRACT]{Software-defined networks (SDN) simplify campus network management, but centralizing control also makes the controller and the hosted services an attractive target for distributed denial-of-service (DDoS) attacks. Existing SDN datasets typically cover a single attack vector or depend on live-internet traffic that cannot be reproduced. This study presents Campus-DDoS-SDN, a reproducible Dockerized testbed that emulates a university campus SDN (Mininet, Open vSwitch, and Ryu) with five laboratories, 20 benign student hosts, and 10 compromised hosts. Four attack vectors (TCP-SYN flood, HTTP flood, Slowloris, and ICMP flood) are launched against a single web portal while legitimate users keep browsing, and traffic is labelled per source IP. The testbed also records OpenFlow controller telemetry and the service impact perceived by a client. A window-based detector was evaluated with leave-one-run-out cross-validation over 20 runs covering five intensity profiles (11{,}698 one-second windows), reaching a macro F1 of 0.918~$\pm$~0.149 with a random forest. A feature ablation shows that SDN telemetry adds +0.092 macro F1 over network counters alone. Among the four attacks, only Slowloris took the portal offline despite its low packet rate, so packet rate alone does not describe application impact. Validation with real campus traffic is left as future work.}
+ \transabstract[transABSTRACT]{Software-defined networks (SDN) simplify campus network management, but centralizing control also makes the controller and the hosted services an attractive target for distributed denial-of-service (DDoS) attacks. Existing SDN datasets typically cover a single attack vector or depend on live-internet traffic that cannot be reproduced. This study presents Campus-DDoS-SDN, a reproducible Dockerized testbed that emulates a university campus SDN (Mininet, Open vSwitch, and Ryu) with five laboratories, 20 benign student hosts, and 10 compromised hosts. Four attack vectors (TCP-SYN flood, HTTP flood, Slowloris, and ICMP flood) are launched against a single web portal while legitimate users keep browsing, and traffic is labelled per source IP. The testbed also records OpenFlow controller telemetry and the service impact perceived by a client. A window-based detector was evaluated with leave-one-run-out cross-validation over 20 runs covering five intensity profiles (11{,}698 one-second windows), reaching a macro F1 of 0.918~$\pm$~0.149 with a random forest. A feature ablation shows that SDN telemetry adds +0.092 macro F1 over network counters alone. Among the four attacks, only Slowloris took the portal offline despite its low packet rate, so packet rate alone does not describe application impact.}
 
 %\abbr{CICFlowMeter, OpenFlow, SDN, DDoS, HTTP, ICMP, SYN, Ryu, Mininet, ML.}  % overlaps body text in two-column layout
 
